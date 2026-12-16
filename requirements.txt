@@ -1,0 +1,14 @@
+# Dépendances du pipeline : lecture Excel + MySQL (XAMPP) + PostgreSQL
+# Installation : pip install -r requirements.txt
+
+# Lecture du fichier Excel (.xlsx)
+openpyxl>=3.1
+
+# Connexion à MySQL / MariaDB (XAMPP)
+PyMySQL>=1.1
+
+# Connexion à PostgreSQL (psycopg 3, avec la libpq précompilée)
+psycopg[binary]>=3.2.10
+
+# Lecture des identifiants depuis un fichier .env (évite les mots de passe en dur)
+python-dotenv>=1.0
