@@ -19,13 +19,6 @@ def inserer():
     try:
         with pg_conn.cursor() as cur:
             # print("hello")
-            QUERY = """
-                INSERT INTO pretraitement
-                    (id_original, source, nom_complet, type_fournisseur, date_naissance,
-                    lieu_naissance, genre, cin, nif, stat, telephone)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                ON CONFLICT (source, id_original) DO NOTHING
-            """
             for ligne in lignes:
                 type_category = -1
                 date_naissance = util.lire_date(ligne['date_naissance'])
@@ -33,7 +26,7 @@ def inserer():
                     type_category = 0
                 else:
                     type_category = 1
-                cur.execute(QUERY, (
+                cur.execute(util.QUERY, (
                     ligne['id_frns'],                               # id_original
                     'M',                                            # source = MySQL
                     util.pre_traiter(ligne['libelle_frns']),      # nom_complet
