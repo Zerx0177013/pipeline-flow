@@ -31,3 +31,5 @@ Recuperer les donnees depuis les tables -> pré-traiter -> inserer dans la base 
   - [x] recuperer toutes les lignes
   - [x] pour chaque ligne on fait le pre-traitement
   - [x] ajouter chaque ligne pre-traiter avec une transaction
+- [x] postgres
+- [ ] excel
