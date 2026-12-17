@@ -7,6 +7,13 @@ A_ENLEVER = " _-"
 MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout",
         "septembre", "octobre", "novembre", "decembre"]
 
+QUERY = """
+                INSERT INTO pretraitement
+                    (id_original, source, nom_complet, type_fournisseur, date_naissance,
+                    lieu_naissance, genre, cin, nif, stat, telephone)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (source, id_original) DO NOTHING
+        """
 
 def normaliser_genre(valeur):
     if not valeur:
@@ -23,6 +30,14 @@ def pre_traiter(texte):
         return None
     madio = nettoyer_tout(texte)
     return to_upper(madio)
+
+
+def normaliser_cin(valeur):
+    """Garde uniquement les chiffres du CIN : 'CIN 160.810.620-034' -> '160810620034'."""
+    if valeur is None:
+        return None
+    chiffres = re.sub(r"\D", "", str(valeur))
+    return chiffres or None
 
 
 def to_upper(texte: str) -> str:
